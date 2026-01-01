@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسیرهای یادگیری کسرها - پایه چهارم</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --path-c-color: #1e88e5;
+            --path-b-color: #ffb300;
+            --path-a-color: #e53935;
+            --light-bg: #f5f5f5;
+            --border-color: #ddd;
+            --success-color: #43a047;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e88e5 0%, #e53935 100%);
+            color: white;
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 5px solid #ffb300;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .learning-paths {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0 40px;
+            flex-wrap: wrap;
+        }
+        
+        .path-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .path-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .path-card.c {
+            border-top-color: var(--path-c-color);
+        }
+        
+        .path-card.b {
+            border-top-color: var(--path-b-color);
+        }
+        
+        .path-card.a {
+            border-top-color: var(--path-a-color);
+        }
+        
+        .path-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .path-card.c .path-icon {
+            color: var(--path-c-color);
+        }
+        
+        .path-card.b .path-icon {
+            color: var(--path-b-color);
+        }
+        
+        .path-card.a .path-icon {
+            color: var(--path-a-color);
+        }
+        
+        .path-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        
+        .path-card p {
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: #3a5985;
+        }
+        
+        .btn.c {
+            background-color: var(--path-c-color);
+        }
+        
+        .btn.b {
+            background-color: var(--path-b-color);
+        }
+        
+        .btn.a {
+            background-color: var(--path-a-color);
+        }
+        
+        .btn.disabled {
+            background-color: #aaa;
+            cursor: not-allowed;
+        }
+        
+        .progress-status {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .progress-status h3 {
+            color: #1e88e5;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .path-progress {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px 0;
+        }
+        
+        .path-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        
+        .path-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: -60px;
+            width: 120px;
+            height: 3px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .path-step.completed:not(:last-child)::after {
+            background-color: var(--success-color);
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            z-index: 2;
+            margin-bottom: 8px;
+        }
+        
+        .step-circle.c {
+            background-color: var(--path-c-color);
+        }
+        
+        .step-circle.b {
+            background-color: var(--path-b-color);
+        }
+        
+        .step-circle.a {
+            background-color: var(--path-a-color);
+        }
+        
+        .step-circle.completed {
+            background-color: var(--success-color);
+        }
+        
+        .step-label {
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .worksheet-container {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            display: none;
+        }
+        
+        .worksheet-container.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .worksheet-header {
+            border-bottom: 3px solid;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .worksheet-header.c {
+            border-bottom-color: var(--path-c-color);
+        }
+        
+        .worksheet-header.b {
+            border-bottom-color: var(--path-b-color);
+        }
+        
+        .worksheet-header.a {
+            border-bottom-color: var(--path-a-color);
+        }
+        
+        .worksheet-title {
+            font-size: 1.8rem;
+            color: #333;
+        }
+        
+        .worksheet-subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            border-right: 4px solid;
+        }
+        
+        .section.c {
+            border-right-color: var(--path-c-color);
+        }
+        
+        .section.b {
+            border-right-color: var(--path-b-color);
+        }
+        
+        .section.a {
+            border-right-color: var(--path-a-color);
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .exercise {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .shapes-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+            max-width: 300px;
+        }
+        
+        .shape {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .shape:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .shape.colored {
+            background-color: #90caf9;
+        }
+        
+        .matching-exercise {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .match-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .fraction-input {
+            width: 60px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1rem;
+        }
+        
+        .comparison-exercise {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .worksheet-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .success-criteria {
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 6px;
+            border-right: 4px solid var(--success-color);
+        }
+        
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .print-btn {
+            background-color: #757575;
+        }
+        
+        .complete-btn {
+            background-color: var(--success-color);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--success-color);
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            color: #555;
+        }
+        
+        .close-modal {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        @media print {
+            header, .learning-paths, .progress-status, .path-progress, .worksheet-footer .actions {
+                display: none !important;
+            }
+            
+            .worksheet-container {
+                display: block !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+            
+            .section {
+                break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .learning-paths {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .path-card {
+                width: 100%;
+                max-width: 400px;
+            }
+            
+            .path-step:not(:last-child)::after {
+                width: 60px;
+                right: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> مسیرهای یادگیری کسرها</h1>
+            <p>برنامه آموزشی تعاملی برای دانش‌آموزان پایه چهارم - پس از موفقیت در هر مسیر به مسیر بعدی می‌روید</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="progress-status">
+            <h3><i class="fas fa-chart-line"></i> وضعیت پیشرفت شما</h3>
+            <p id="progress-text">شما در حال حاضر در مسیر C (نیازمند تقویت) هستید. پس از تکمیل موفقیت‌آمیز این مسیر به مسیر B دسترسی خواهید داشت.</p>
+            
+            <div class="path-progress">
+                <div class="path-step">
+                    <div class="step-circle c completed" id="step-c"><i class="fas fa-check"></i></div>
+                    <div class="step-label">مسیر C</div>
+                </div>
+                <div class="path-step">
+                    <div class="step-circle b" id="step-b">B</div>
+                    <div class="step-label">مسیر B</div>
+                </div>
+                <div class="path-step">
+                    <div class="step-circle a" id="step-a">A</div>
+                    <div class="step-label">مسیر A</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="learning-paths">
+            <div class="path-card c">
+                <div class="path-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h3>مسیر C</h3>
+                <p>نیازمند تقویت - آشنایی عینی با کسرها</p>
+                <button class="btn c" id="path-c-btn">شروع مسیر C</button>
+            </div>
+            
+            <div class="path-card b">
+                <div class="path-icon">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <h3>مسیر B</h3>
+                <p>سطح متوسط - نمایش و مقایسه کسرها</p>
+                <button class="btn b disabled" id="path-b-btn" disabled>قفل شده</button>
+            </div>
+            
+            <div class="path-card a">
+                <div class="path-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+                <h3>مسیر A</h3>
+                <p>پیشرفته - کسر، مقایسه پیشرفته و تبدیل به اعشار</p>
+                <button class="btn a disabled" id="path-a-btn" disabled>قفل شده</button>
+            </div>
+        </div>
+        
+        <!-- مسیر C -->
+        <div class="worksheet-container" id="worksheet-c">
+            <div class="worksheet-header c">
+                <h2 class="worksheet-title">کاربرگ مسیر C (نیازمند تقویت)</h2>
+                <div class="worksheet-subtitle">موضوع: آشنایی عینی با کسرها - مناسب برای یک جلسه ۴۵ دقیقه‌ای</div>
+            </div>
+            
+            <div class="student-info">
+                <div>نام دانش‌آموز: <input type="text" id="student-name-c" placeholder="نام خود را وارد کنید"></div>
+                <div>تاریخ: <span id="date-c"></span></div>
+            </div>
+            
+            <div class="section c">
+                <h3 class="section-title"><i class="fas fa-paint-brush"></i> بخش ۱: رنگ‌آمیزی کن</h3>
+                
+                <div class="exercise">
+                    <p>شکل زیر را نگاه کن. نصف شکل را رنگ کن.</p>
+                    <div class="shapes-grid" id="shapes-half">
+                        <!-- شکل‌ها با JavaScript اضافه می‌شوند -->
+                    </div>
+                    <p>تاکنون <span id="half-count">0</span> از 8 خانه رنگ شده است.</p>
+                </div>
+                
+                <div class="exercise">
+                    <p>یک‌چهارم شکل زیر را رنگ کن.</p>
+                    <div class="shapes-grid" id="shapes-quarter">
+                        <!-- شکل‌ها با JavaScript اضافه می‌شوند -->
+                    </div>
+                    <p>تاکنون <span id="quarter-count">0</span> از 4 خانه رنگ شده است.</p>
+                </div>
+            </div>
+            
+            <div class="section c">
+                <h3 class="section-title"><i class="fas fa-exchange-alt"></i> بخش ۲: وصل کن</h3>
+                <p>هر تصویر را به کسر درست وصل کن:</p>
+                
+                <div class="matching-exercise">
+                    <div class="match-item">
+                        <span>🍕 نصف پیتزا</span> 
+                        <select class="fraction-input">
+                            <option value="">انتخاب کنید</option>
+                            <option value="1/2">1/2</option>
+                            <option value="1/4">1/4</option>
+                            <option value="1/3">1/3</option>
+                        </select>
+                    </div>
+                    <div class="match-item">
+                        <span>🍰 یک تکه از چهار تکه</span> 
+                        <select class="fraction-input">
+                            <option value="">انتخاب کنید</option>
+                            <option value="1/2">1/2</option>
+                            <option value="1/4">1/4</option>
+                            <option value="1/3">1/3</option>
+                        </select>
+                    </div>
+                    <div class="match-item">
+                        <span>🍎 یک تکه از سه تکه</span> 
+                        <select class="fraction-input">
+                            <option value="">انتخاب کنید</option>
+                            <option value="1/2">1/2</option>
+                            <option value="1/4">1/4</option>
+                            <option value="1/3">1/3</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section c">
+                <h3 class="section-title"><i class="fas fa-microphone-alt"></i> بخش ۳: بگو و نشان بده (ارزیابی شفاهی)</h3>
+                <p>معلم می‌پرسد:</p>
+                <div class="exercise">
+                    <p>1. کدام شکل نصف است؟</p>
+                    <textarea rows="2" placeholder="پاسخ خود را بنویسید..." style="width:100%; padding: 10px; margin-top: 10px;"></textarea>
+                </div>
+                <div class="exercise">
+                    <p>2. اگر سیب را به ۲ قسمت مساوی تقسیم کنیم، هر قسمت چه کسری است؟</p>
+                    <textarea rows="2" placeholder="پاسخ خود را بنویسید..." style="width:100%; padding: 10px; margin-top: 10px;"></textarea>
+                </div>
+            </div>
+            
+            <div class="worksheet-footer">
+                <div class="success-criteria">
+                    <strong>معیار موفقیت:</strong> درک مفهوم جزء و کل به‌صورت عملی
+                </div>
+                <div class="actions">
+                    <button class="btn print-btn" onclick="window.print()"><i class="fas fa-print"></i> چاپ کاربرگ</button>
+                    <button class="btn complete-btn" id="complete-c-btn"><i class="fas fa-check-circle"></i> تکمیل مسیر C</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مسیر B -->
+        <div class="worksheet-container" id="worksheet-b">
+            <div class="worksheet-header b">
+                <h2 class="worksheet-title">کاربرگ مسیر B (سطح متوسط)</h2>
+                <div class="worksheet-subtitle">موضوع: نمایش و مقایسه کسرها - مناسب برای یک جلسه ۴۵ دقیقه‌ای</div>
+            </div>
+            
+            <div class="student-info">
+                <div>نام دانش‌آموز: <input type="text" id="student-name-b" placeholder="نام خود را وارد کنید"></div>
+                <div>تاریخ: <span id="date-b"></span></div>
+            </div>
+            
+            <div class="section b">
+                <h3 class="section-title"><i class="fas fa-edit"></i> بخش ۱: کامل کن</h3>
+                
+                <div class="exercise">
+                    <p>اگر یک شکل به 4 قسمت مساوی تقسیم شود و 3 قسمت آن رنگی باشد، کسر برابر است با:</p>
+                    <div class="comparison-exercise">
+                        <input type="text" class="fraction-input" placeholder="?">
+                        <span>/</span>
+                        <input type="text" class="fraction-input" placeholder="?">
+                    </div>
+                </div>
+                
+                <div class="exercise">
+                    <p>اگر 2 قسمت از 5 قسمت مساوی رنگ شود، کسر برابر است با:</p>
+                    <div class="comparison-exercise">
+                        <input type="text" class="fraction-input" placeholder="?">
+                        <span>/</span>
+                        <input type="text" class="fraction-input" placeholder="?">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section b">
+                <h3 class="section-title"><i class="fas fa-balance-scale"></i> بخش ۲: مقایسه کن ( > , < , = )</h3>
+                
+                <div class="comparison-exercise">
+                    <span>1/2</span>
+                    <select class="fraction-input">
+                        <option value="">?</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <span>1/4</span>
+                </div>
+                
+                <div class="comparison-exercise">
+                    <span>3/4</span>
+                    <select class="fraction-input">
+                        <option value="">?</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <span>2/4</span>
+                </div>
+                
+                <div class="comparison-exercise">
+                    <span>1/3</span>
+                    <select class="fraction-input">
+                        <option value="">?</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <span>1/3</span>
+                </div>
+            </div>
+            
+            <div class="section b">
+                <h3 class="section-title"><i class="fas fa-question-circle"></i> بخش ۳: مسئله</h3>
+                <div class="exercise">
+                    <p>علی یک شکلات را به 4 قسمت مساوی تقسیم کرد و 1 قسمت آن را خورد.</p>
+                    <p>1. علی چه کسری از شکلات را خورد؟</p>
+                    <input type="text" class="fraction-input" placeholder="پاسخ">
+                    
+                    <p>2. چه کسری باقی مانده است؟</p>
+                    <input type="text" class="fraction-input" placeholder="پاسخ">
+                </div>
+            </div>
+            
+            <div class="worksheet-footer">
+                <div class="success-criteria">
+                    <strong>معیار موفقیت:</strong> تشخیص و مقایسه کسرهای ساده
+                </div>
+                <div class="actions">
+                    <button class="btn print-btn" onclick="window.print()"><i class="fas fa-print"></i> چاپ کاربرگ</button>
+                    <button class="btn complete-btn" id="complete-b-btn"><i class="fas fa-check-circle"></i> تکمیل مسیر B</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- مسیر A -->
+        <div class="worksheet-container" id="worksheet-a">
+            <div class="worksheet-header a">
+                <h2 class="worksheet-title">کاربرگ مسیر A (پیشرفته)</h2>
+                <div class="worksheet-subtitle">موضوع: کسر، مقایسه پیشرفته و تبدیل به اعشار - مناسب برای یک جلسه ۴۵ دقیقه‌ای</div>
+            </div>
+            
+            <div class="student-info">
+                <div>نام دانش‌آموز: <input type="text" id="student-name-a" placeholder="نام خود را وارد کنید"></div>
+                <div>تاریخ: <span id="date-a"></span></div>
+            </div>
+            
+            <div class="section a">
+                <h3 class="section-title"><i class="fas fa-simplify"></i> بخش ۱: ساده کن</h3>
+                
+                <div class="exercise">
+                    <p>2/4 =</p>
+                    <div class="comparison-exercise">
+                        <input type="text" class="fraction-input" placeholder="?">
+                        <span>/</span>
+                        <input type="text" class="fraction-input" placeholder="?">
+                    </div>
+                </div>
+                
+                <div class="exercise">
+                    <p>3/6 =</p>
+                    <div class="comparison-exercise">
+                        <input type="text" class="fraction-input" placeholder="?">
+                        <span>/</span>
+                        <input type="text" class="fraction-input" placeholder="?">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section a">
+                <h3 class="section-title"><i class="fas fa-balance-scale"></i> بخش ۲: مقایسه کن</h3>
+                
+                <div class="comparison-exercise">
+                    <span>3/4</span>
+                    <select class="fraction-input">
+                        <option value="">?</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <span>5/8</span>
+                </div>
+                
+                <div class="comparison-exercise">
+                    <span>2/3</span>
+                    <select class="fraction-input">
+                        <option value="">?</option>
+                        <option value=">">></option>
+                        <option value="<"><</option>
+                        <option value="=">=</option>
+                    </select>
+                    <span>4/6</span>
+                </div>
+            </div>
+            
+            <div class="section a">
+                <h3 class="section-title"><i class="fas fa-exchange-alt"></i> بخش ۳: تبدیل کن</h3>
+                
+                <div class="exercise">
+                    <p>1/2 = <input type="text" class="fraction-input" placeholder="اعشار"> </p>
+                    <p>1/4 = <input type="text" class="fraction-input" placeholder="اعشار"> </p>
+                    <p>3/10 = <input type="text" class="fraction-input" placeholder="اعشار"> </p>
+                </div>
+            </div>
+            
+            <div class="section a">
+                <h3 class="section-title"><i class="fas fa-star"></i> بخش ۴: مسئله چالشی</h3>
+                <div class="exercise">
+                    <p>0.5 لیتر آب در بطری است.</p>
+                    <p>1. این مقدار برابر با چه کسری است؟</p>
+                    <input type="text" class="fraction-input" placeholder="پاسخ">
+                    
+                    <p>2. اگر 0.25 لیتر دیگر اضافه شود، کل آب چند لیتر می‌شود؟</p>
+                    <input type="text" class="fraction-input" placeholder="پاسخ">
+                </div>
+            </div>
+            
+            <div class="worksheet-footer">
+                <div class="success-criteria">
+                    <strong>معیار موفقیت:</strong> توانایی ساده‌سازی، مقایسه و تبدیل کسر به اعشار
+                </div>
+                <div class="actions">
+                    <button class="btn print-btn" onclick="window.print()"><i class="fas fa-print"></i> چاپ کاربرگ</button>
+                    <button class="btn complete-btn" id="complete-a-btn"><i class="fas fa-check-circle"></i> تکمیل مسیر A</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal برای موفقیت در مسیر -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-trophy"></i> تبریک!</h3>
+            <p id="modal-message">شما با موفقیت مسیر C را به پایان رساندید. اکنون به مسیر B دسترسی دارید.</p>
+            <button class="close-modal" id="close-modal">ادامه</button>
+        </div>
+    </div>
+
+    <script>
+        // وضعیت پیشرفت کاربر
+        let userProgress = {
+            pathC: true,  // مسیر C همیشه در دسترس است
+            pathB: false, // مسیر B پس از تکمیل C فعال می‌شود
+            pathA: false  // مسیر A پس از تکمیل B فعال می‌شود
+        };
+        
+        // تاریخ امروز را تنظیم می‌کند
+        function setTodayDate() {
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = today.toLocaleDateString('fa-IR', options);
+            
+            document.getElementById('date-c').textContent = dateString;
+            document.getElementById('date-b').textContent = dateString;
+            document.getElementById('date-a').textContent = dateString;
+        }
+        
+        // شکل‌های قابل رنگ‌آمیزی ایجاد می‌کند
+        function createShapes() {
+            // شکل‌های برای نصف (8 خانه)
+            const shapesHalf = document.getElementById('shapes-half');
+            shapesHalf.innerHTML = '';
+            
+            for (let i = 0; i < 8; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                shape.dataset.id = `half-${i}`;
+                shape.addEventListener('click', function() {
+                    this.classList.toggle('colored');
+                    updateShapeCount();
+                });
+                shapesHalf.appendChild(shape);
+            }
+            
+            // شکل‌های برای یک‌چهارم (4 خانه)
+            const shapesQuarter = document.getElementById('shapes-quarter');
+            shapesQuarter.innerHTML = '';
+            
+            for (let i = 0; i < 4; i++) {
+                const shape = document.createElement('div');
+                shape.className = 'shape';
+                shape.dataset.id = `quarter-${i}`;
+                shape.addEventListener('click', function() {
+                    this.classList.toggle('colored');
+                    updateShapeCount();
+                });
+                shapesQuarter.appendChild(shape);
+            }
+        }
+        
+        // تعداد شکل‌های رنگ شده را به‌روزرسانی می‌کند
+        function updateShapeCount() {
+            const halfColored = document.querySelectorAll('#shapes-half .shape.colored').length;
+            const quarterColored = document.querySelectorAll('#shapes-quarter .shape.colored').length;
+            
+            document.getElementById('half-count').textContent = halfColored;
+            document.getElementById('quarter-count').textContent = quarterColored;
+        }
+        
+        // وضعیت پیشرفت را به‌روزرسانی می‌کند
+        function updateProgress() {
+            // به‌روزرسانی دکمه‌ها
+            document.getElementById('path-b-btn').disabled = !userProgress.pathB;
+            document.getElementById('path-a-btn').disabled = !userProgress.pathA;
+            
+            if (userProgress.pathB) {
+                document.getElementById('path-b-btn').classList.remove('disabled');
+            } else {
+                document.getElementById('path-b-btn').classList.add('disabled');
+            }
+            
+            if (userProgress.pathA) {
+                document.getElementById('path-a-btn').classList.remove('disabled');
+            } else {
+                document.getElementById('path-a-btn').classList.add('disabled');
+            }
+            
+            // به‌روزرسانی متن وضعیت
+            let progressText = '';
+            if (userProgress.pathA) {
+                progressText = 'تبریک! شما تمام مسیرهای یادگیری را با موفقیت به پایان رساندید.';
+                document.getElementById('step-b').classList.add('completed');
+                document.getElementById('step-a').classList.add('completed');
+            } else if (userProgress.pathB) {
+                progressText = 'شما در حال حاضر در مسیر B هستید. پس از تکمیل موفقیت‌آمیز این مسیر به مسیر A دسترسی خواهید داشت.';
+                document.getElementById('step-b').classList.add('completed');
+            } else {
+                progressText = 'شما در حال حاضر در مسیر C (نیازمند تقویت) هستید. پس از تکمیل موفقیت‌آمیز این مسیر به مسیر B دسترسی خواهید داشت.';
+            }
+            
+            document.getElementById('progress-text').textContent = progressText;
+        }
+        
+        // نمایش کاربرگ
+        function showWorksheet(path) {
+            // همه کاربرگ‌ها را مخفی کن
+            document.getElementById('worksheet-c').classList.remove('active');
+            document.getElementById('worksheet-b').classList.remove('active');
+            document.getElementById('worksheet-a').classList.remove('active');
+            
+            // کاربرگ مورد نظر را نمایش بده
+            document.getElementById(`worksheet-${path}`).classList.add('active');
+            
+            // به کاربرگ اسکرول کن
+            document.getElementById(`worksheet-${path}`).scrollIntoView({behavior: 'smooth'});
+        }
+        
+        // نمایش مدال موفقیت
+        function showSuccessModal(path) {
+            let message = '';
+            
+            if (path === 'c') {
+                message = 'شما با موفقیت مسیر C را به پایان رساندید. اکنون به مسیر B دسترسی دارید.';
+            } else if (path === 'b') {
+                message = 'شما با موفقیت مسیر B را به پایان رساندید. اکنون به مسیر A دسترسی دارید.';
+            } else if (path === 'a') {
+                message = 'تبریک! شما تمام مسیرهای یادگیری کسرها را با موفقیت به پایان رساندید.';
+            }
+            
+            document.getElementById('modal-message').textContent = message;
+            document.getElementById('success-modal').style.display = 'flex';
+        }
+        
+        // رویدادهای صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            setTodayDate();
+            createShapes();
+            updateProgress();
+            
+            // دکمه‌های مسیرها
+            document.getElementById('path-c-btn').addEventListener('click', function() {
+                showWorksheet('c');
+            });
+            
+            document.getElementById('path-b-btn').addEventListener('click', function() {
+                if (userProgress.pathB) {
+                    showWorksheet('b');
+                }
+            });
+            
+            document.getElementById('path-a-btn').addEventListener('click', function() {
+                if (userProgress.pathA) {
+                    showWorksheet('a');
+                }
+            });
+            
+            // دکمه‌های تکمیل مسیر
+            document.getElementById('complete-c-btn').addEventListener('click', function() {
+                userProgress.pathB = true;
+                updateProgress();
+                showSuccessModal('c');
+                showWorksheet('b');
+            });
+            
+            document.getElementById('complete-b-btn').addEventListener('click', function() {
+                userProgress.pathA = true;
+                updateProgress();
+                showSuccessModal('b');
+                showWorksheet('a');
+            });
+            
+            document.getElementById('complete-a-btn').addEventListener('click', function() {
+                showSuccessModal('a');
+            });
+            
+            // بستن مدال
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('success-modal').style.display = 'none';
+            });
+            
+            // بستن مدال با کلیک خارج از آن
+            document.getElementById('success-modal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+            
+            // نمایش مسیر C به عنوان پیش‌فرض
+            showWorksheet('c');
+        });
+    </script>
+</body>
+</html>
